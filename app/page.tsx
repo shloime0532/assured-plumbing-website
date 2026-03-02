@@ -13,7 +13,9 @@ import Image from "next/image";
 const PHONE = "(732) 508-0533";
 const PHONE_HREF = "tel:+17325080533";
 
-/* ─── Intersection Observer Hook ──────────────────────────────────────────── */
+/* ─── Intersection Observer Hook ────────────────────────────────────────────
+   Content is ALWAYS visible. The observer just adds a subtle entrance animation
+   when elements scroll into view. Nothing is ever hidden. */
 function useFadeUp() {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -21,32 +23,22 @@ function useFadeUp() {
     const el = ref.current;
     if (!el) return;
 
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("animate-in");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
+    );
+
     const fadeElements = el.querySelectorAll(".fade-up");
+    fadeElements.forEach((elem) => observer.observe(elem));
 
-    // Add fade-hidden to elements not yet in viewport
-    fadeElements.forEach((elem) => {
-      elem.classList.add("fade-hidden");
-    });
-
-    // Small delay to let the browser paint the hidden state before observing
-    requestAnimationFrame(() => {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
-      );
-
-      fadeElements.forEach((elem) => observer.observe(elem));
-
-      // Cleanup
-      return () => observer.disconnect();
-    });
+    return () => observer.disconnect();
   }, []);
 
   return ref;

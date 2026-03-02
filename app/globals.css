@@ -37,30 +37,29 @@ body {
   font-family: var(--font-inter), Arial, Helvetica, sans-serif;
 }
 
-/* Fade-up animation
-   Elements start visible (for no-JS / SSR / bots), then JS adds .fade-hidden,
-   and IntersectionObserver adds .visible to animate in. */
-.fade-up {
-  opacity: 1;
-  transform: translateY(0);
+/* ─── Scroll-triggered fade-up animation ─────────────────────────────────
+   Content is ALWAYS visible by default (SSR, bots, no-JS).
+   The .animate-in class is added by IntersectionObserver and triggers
+   a one-shot keyframe animation. No content is ever hidden. */
+@keyframes fadeUpIn {
+  from {
+    opacity: 0.3;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.fade-up.fade-hidden {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+.fade-up.animate-in {
+  animation: fadeUpIn 0.5s ease-out forwards;
 }
 
-.fade-up.fade-hidden.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Stagger children */
-.fade-up-delay-1 { transition-delay: 0.1s; }
-.fade-up-delay-2 { transition-delay: 0.2s; }
-.fade-up-delay-3 { transition-delay: 0.3s; }
-.fade-up-delay-4 { transition-delay: 0.4s; }
+.fade-up.animate-in.fade-up-delay-1 { animation-delay: 0.08s; }
+.fade-up.animate-in.fade-up-delay-2 { animation-delay: 0.16s; }
+.fade-up.animate-in.fade-up-delay-3 { animation-delay: 0.24s; }
+.fade-up.animate-in.fade-up-delay-4 { animation-delay: 0.32s; }
 
 /* Smooth mobile menu */
 .mobile-menu-enter {
