@@ -440,7 +440,7 @@ export default function Home() {
             <div className="fade-up fade-up-delay-2 relative">
               <div className="relative rounded-2xl overflow-hidden shadow-2xl">
                 <Image
-                  src="/hero-image.jpg"
+                  src="/hero-image.png"
                   alt="Licensed plumber performing professional repair work"
                   width={800}
                   height={800}
@@ -620,7 +620,7 @@ export default function Home() {
             <div className="fade-up relative order-2 lg:order-1">
               <div className="rounded-2xl overflow-hidden shadow-xl">
                 <Image
-                  src="/about-image.jpg"
+                  src="/about-image.png"
                   alt="Steven Barbiero - Owner of Assured Plumbing Services"
                   width={800}
                   height={533}
