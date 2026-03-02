@@ -18,24 +18,35 @@ function useFadeUp() {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
-    );
-
     const el = ref.current;
-    if (el) {
-      const fadeElements = el.querySelectorAll(".fade-up");
-      fadeElements.forEach((elem) => observer.observe(elem));
-    }
+    if (!el) return;
 
-    return () => observer.disconnect();
+    const fadeElements = el.querySelectorAll(".fade-up");
+
+    // Add fade-hidden to elements not yet in viewport
+    fadeElements.forEach((elem) => {
+      elem.classList.add("fade-hidden");
+    });
+
+    // Small delay to let the browser paint the hidden state before observing
+    requestAnimationFrame(() => {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
+      );
+
+      fadeElements.forEach((elem) => observer.observe(elem));
+
+      // Cleanup
+      return () => observer.disconnect();
+    });
   }, []);
 
   return ref;

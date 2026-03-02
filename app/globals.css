@@ -37,14 +37,21 @@ body {
   font-family: var(--font-inter), Arial, Helvetica, sans-serif;
 }
 
-/* Fade-up animation */
+/* Fade-up animation
+   Elements start visible (for no-JS / SSR / bots), then JS adds .fade-hidden,
+   and IntersectionObserver adds .visible to animate in. */
 .fade-up {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-up.fade-hidden {
   opacity: 0;
   transform: translateY(30px);
   transition: opacity 0.6s ease-out, transform 0.6s ease-out;
 }
 
-.fade-up.visible {
+.fade-up.fade-hidden.visible {
   opacity: 1;
   transform: translateY(0);
 }
